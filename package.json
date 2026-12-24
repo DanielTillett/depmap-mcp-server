@@ -6,15 +6,21 @@
   "type": "module",
   "scripts": {
     "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
-    "start": "node build/index.js"
+    "start": "node build/index.js",
+    "test": "npm run build && node --test"
   },
   "license": "MIT",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0",
-    "axios": "^1.7.0"
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "axios": "^1.23.0",
+    "csv-parse": "^7.0.3",
+    "csv-stringify": "^6.9.0"
   },
   "devDependencies": {
-    "@types/node": "^25.4.0",
-    "typescript": "^5.5.0"
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=26.0.0"
   }
 }
