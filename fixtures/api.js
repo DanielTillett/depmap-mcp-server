@@ -9,7 +9,7 @@ axios.defaults.adapter = async (config) => {
       { id: 'example', display_name: 'Example', data_type: 'numeric' },
     ]);
   if (url === '/context_explorer/context_search_options')
-    return ok({ lineages: ['Alpha', 'Beta'] });
+    return ok(process.env.BAD_CONTEXT ? { unexpected: true } : { lineages: ['Alpha', 'Beta'] });
   if (url === '/download/gene_dep_summary')
     return ok(
       '\uFEFFGene,Dataset,Dependent Cell Lines,Cell Lines with Data,Entrez Id,Common Essential,Strongly Selective\r\nTEST,"A, B",8,10,7,True,False\r\nTEST,A,9,10,7,False,True\r\nOTHER,DependencyEnum.Example,,,8,,\r\n',

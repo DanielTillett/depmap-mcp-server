@@ -151,3 +151,18 @@ test('reports unmatched labels and features', async () => {
     /feature named ABSENT/,
   );
 });
+
+test('an unrelated context object cannot be treated as a list of lineages', async (t) => {
+  const session = new Client({ name: 'test', version: '1' });
+  t.after(() => session.close());
+  await session.connect(new StdioClientTransport({
+    command: process.execPath,
+    args: ['--import', './fixtures/api.js', 'build/index.js'],
+    env: { BAD_CONTEXT: '1' },
+  }));
+  const result = await session.callTool({
+    name: 'depmap_data', arguments: { method: 'get_context_info' },
+  });
+  assert.equal(result.isError, true);
+  assert.match(result.content[0].text, /Invalid DepMap context/);
+});

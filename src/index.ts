@@ -501,7 +501,7 @@ async function getMultiGeneProfile(args: Record<string, unknown>) {
 
 async function getContextInfo() {
   const res = await api.get('/context_explorer/context_search_options');
-  if (!res.data || typeof res.data !== 'object')
+  if (!Array.isArray(res.data?.lineages))
     throw new Error('Invalid DepMap context response');
   return txt(res.data);
 }
